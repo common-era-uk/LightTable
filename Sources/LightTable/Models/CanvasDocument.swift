@@ -738,6 +738,7 @@ final class CanvasDocument: ObservableObject {
             if item.fileID == nil {
                 item.fileID = ImageFileSupport.fileID(of: url)
             }
+            Self.repairSidewaysCard(&item, url: url)
             matchedFilenames.insert(url.lastPathComponent)
             result.append(item)
         }
@@ -770,6 +771,34 @@ final class CanvasDocument: ObservableObject {
         }
 
         save()
+    }
+
+    /// Before 1.1.14, cards were sized from a photo's stored pixel size,
+    /// ignoring its EXIF orientation — so a portrait iPhone photo (stored
+    /// sideways, flagged to rotate) got a landscape card, with the upright
+    /// picture letterboxed inside it. Fixes such a card on open: an uncropped
+    /// image whose card still has the stored (sideways) shape is re-shaped
+    /// to the picture's real one, fitted and centred within the old card so
+    /// the layout around it doesn't shift.
+    private static func repairSidewaysCard(_ item: inout CanvasItem, url: URL) {
+        let crop = item.cropRect
+        guard abs(crop.minX) < 0.0001, abs(crop.minY) < 0.0001,
+              abs(crop.width - 1) < 0.0001, abs(crop.height - 1) < 0.0001,
+              item.width > 0, item.height > 0,
+              let sizes = ImageFileSupport.pixelSizes(of: url),
+              sizes.stored != sizes.oriented,
+              sizes.stored.height > 0, sizes.oriented.height > 0 else { return }
+        let storedAspect = sizes.stored.width / sizes.stored.height
+        let cardAspect = item.width / item.height
+        guard abs(cardAspect - storedAspect) / storedAspect < 0.01 else { return }
+        let aspect = sizes.oriented.width / sizes.oriented.height
+        let fitted = aspect > cardAspect
+            ? CGSize(width: item.width, height: item.width / aspect)
+            : CGSize(width: item.height * aspect, height: item.height)
+        item.x += (item.width - fitted.width) / 2
+        item.y += (item.height - fitted.height) / 2
+        item.width = fitted.width
+        item.height = fitted.height
     }
 
     private func isExcluded(_ url: URL) -> Bool {

@@ -11,13 +11,8 @@ enum PDFImageEmbedding {
     /// The image's pixel size with its EXIF orientation applied — what's
     /// actually seen on screen.
     static func orientedPixelSize(of url: URL) -> CGSize? {
-        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
-              let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
-              let width = (properties[kCGImagePropertyPixelWidth] as? NSNumber)?.doubleValue,
-              let height = (properties[kCGImagePropertyPixelHeight] as? NSNumber)?.doubleValue,
-              width > 0, height > 0 else { return nil }
-        let orientation = (properties[kCGImagePropertyOrientation] as? NSNumber)?.intValue ?? 1
-        return (5...8).contains(orientation) ? CGSize(width: height, height: width) : CGSize(width: width, height: height)
+        guard let size = ImageFileSupport.pixelSize(of: url), size.width > 0, size.height > 0 else { return nil }
+        return size
     }
 
     /// Draws the image at `url` as if its whole picture filled `imageRect`,

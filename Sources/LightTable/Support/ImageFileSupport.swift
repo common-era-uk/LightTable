@@ -26,12 +26,24 @@ enum ImageFileSupport {
 
     /// Pixel dimensions without decoding full image data.
     static func pixelSize(of url: URL) -> CGSize? {
+        pixelSizes(of: url)?.oriented
+    }
+
+    /// The image's size as stored in the file, and as it's actually seen
+    /// with its EXIF orientation applied. They differ for photos stored
+    /// sideways with a "rotate 90°" flag (most iPhone portrait shots) —
+    /// the picture itself is always drawn upright, so cards and crops must
+    /// use the oriented size.
+    static func pixelSizes(of url: URL) -> (stored: CGSize, oriented: CGSize)? {
         guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
               let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
-              let width = props[kCGImagePropertyPixelWidth] as? CGFloat,
-              let height = props[kCGImagePropertyPixelHeight] as? CGFloat
+              let width = (props[kCGImagePropertyPixelWidth] as? NSNumber)?.doubleValue,
+              let height = (props[kCGImagePropertyPixelHeight] as? NSNumber)?.doubleValue
         else { return nil }
-        return CGSize(width: width, height: height)
+        let stored = CGSize(width: width, height: height)
+        let orientation = (props[kCGImagePropertyOrientation] as? NSNumber)?.intValue ?? 1
+        let oriented = (5...8).contains(orientation) ? CGSize(width: height, height: width) : stored
+        return (stored, oriented)
     }
 
     /// The file's inode number — stable across renames/moves on the same

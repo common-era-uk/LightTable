@@ -2,6 +2,11 @@
 
 What's changed in LightTable, most recent first. Written in plain terms, not developer notes.
 
+## 1.1.14 — 2026-12-14
+
+- Fixed portrait photos from iPhones (and other cameras that store photos sideways) getting landscape-shaped cards, with grey bars either side of the picture. Existing light tables are corrected when opened.
+- Moved the Art Boards panel's + button to sit under the last thumbnail.
+
 ## 1.1.13 — 2026-11-26
 
 - Added a + button at the bottom right of the Art Boards panel that adds a new art board at the end, makes it the active board and scrolls to it.

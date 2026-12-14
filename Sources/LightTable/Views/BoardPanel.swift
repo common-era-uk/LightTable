@@ -16,6 +16,7 @@ struct BoardPanel: View {
     static let defaultWidth: Double = 320
     static let minWidth: Double = 180
     static let thumbnailScale: Double = 0.15
+    private static let addButtonID = "addBoardButton"
     private static let padding: Double = 14
     private static let spacing: Double = 14
 
@@ -44,29 +45,28 @@ struct BoardPanel: View {
                 .padding(.bottom, 8)
             ScrollViewReader { proxy in
                 ScrollView {
-                    grid
-                        .padding(Self.padding)
-                        .frame(maxWidth: .infinity)
+                    VStack(spacing: Self.spacing) {
+                        grid
+                        // Sits under the last thumbnail, scrolling with the
+                        // list rather than staying pinned to the panel.
+                        Button {
+                            addBoard(scrollingWith: proxy)
+                        } label: {
+                            Image(systemName: "plus.circle.fill")
+                                .font(.system(size: 22))
+                                .symbolRenderingMode(.hierarchical)
+                                .foregroundStyle(Color.accentColor)
+                        }
+                        .buttonStyle(.plain)
+                        .help("Add an art board at the end")
+                        .id(Self.addButtonID)
+                    }
+                    .padding(Self.padding)
+                    .frame(maxWidth: .infinity)
                 }
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("lightTableWindow")) } action: {
                     document.boardPanelScrollFrame = $0
                 }
-                Divider()
-                HStack {
-                    Spacer()
-                    Button {
-                        addBoard(scrollingWith: proxy)
-                    } label: {
-                        Image(systemName: "plus.circle.fill")
-                            .font(.system(size: 20))
-                            .symbolRenderingMode(.hierarchical)
-                            .foregroundStyle(Color.accentColor)
-                    }
-                    .buttonStyle(.plain)
-                    .help("Add an art board at the end")
-                }
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
             }
         }
         .frame(width: panelWidth)
@@ -87,10 +87,10 @@ struct BoardPanel: View {
     private func addBoard(scrollingWith proxy: ScrollViewProxy) {
         document.addBoard()
         let index = document.boardSizes.count - 1
-        guard let id = document.boardSizes.last?.id else { return }
         document.setActiveBoard(index)
         DispatchQueue.main.async {
-            withAnimation(.easeInOut(duration: 0.25)) { proxy.scrollTo(id, anchor: .bottom) }
+            // The + sits just below the new board, so scrolling to it shows both.
+            withAnimation(.easeInOut(duration: 0.25)) { proxy.scrollTo(Self.addButtonID, anchor: .bottom) }
             NotificationCenter.default.post(name: .scrollToBoard, object: document, userInfo: ["index": index])
         }
     }
