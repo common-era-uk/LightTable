@@ -2,6 +2,10 @@
 
 What's changed in LightTable, most recent first. Written in plain terms, not developer notes.
 
+## 1.1.15 — 2026-12-17
+
+- Added an Auto-Translate to Pages button to the toolbar, next to Create Grid. Select two or more images to use it.
+
 ## 1.1.14 — 2026-12-14
 
 - Fixed portrait photos from iPhones (and other cameras that store photos sideways) getting landscape-shaped cards, with grey bars either side of the picture. Existing light tables are corrected when opened.

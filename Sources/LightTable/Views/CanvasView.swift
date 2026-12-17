@@ -322,6 +322,11 @@ struct CanvasView: View {
                 }
                 .disabled(document.selectedIDs.count < 2)
                 .help("Arrange the selected images into a clean grid")
+                Button("Auto-Translate to Pages…", systemImage: "flowchart") {
+                    NotificationCenter.default.post(name: .autoTranslateToPages, object: nil)
+                }
+                .disabled(document.selectedIDs.count < 2)
+                .help("Turn the selected images into fixed pages, grouping the ones that sit close together")
                 Button("Duplicate", systemImage: "plus.square.on.square") {
                     document.duplicateItems(document.selectedIDs)
                 }
