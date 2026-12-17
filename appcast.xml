@@ -3,6 +3,15 @@
     <channel>
         <title>LightTable</title>
         <item>
+            <title>1.1.15</title>
+            <pubDate>Thu, 17 Dec 2026 21:11:09 +0000</pubDate>
+            <sparkle:version>22</sparkle:version>
+            <sparkle:shortVersionString>1.1.15</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/common-era-uk/LightTable/releases/download/v1.1.15/LightTable-1.1.15.zip" length="2459365" type="application/octet-stream" sparkle:edSignature="c8HgdCe9MGAI5FXrNAsIPVY0pLN2qe72AM/JdVRnJeeMyalyQd1qlUelpYlJFTGVSCHsftBp+4fO6K1HuL4fDQ=="/>
+        </item>
+        <item>
             <title>1.1.14</title>
             <pubDate>Mon, 14 Dec 2026 13:22:33 +0000</pubDate>
             <sparkle:version>21</sparkle:version>
@@ -19,15 +28,6 @@
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <enclosure url="https://github.com/common-era-uk/LightTable/releases/download/v1.1.13/LightTable-1.1.13.zip" length="2460065" type="application/octet-stream" sparkle:edSignature="T8tJg1tlqyqswjt0rklwzoKpvSQcuk8LgvJT1MWxYCrbmPEhn0vh5mSf5cbc/QDBx/jlrGw1/xx48yBnvI1aAg=="/>
-        </item>
-        <item>
-            <title>1.1.12</title>
-            <pubDate>Wed, 25 Nov 2026 22:49:10 +0000</pubDate>
-            <sparkle:version>19</sparkle:version>
-            <sparkle:shortVersionString>1.1.12</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/common-era-uk/LightTable/releases/download/v1.1.12/LightTable-1.1.12.zip" length="2452207" type="application/octet-stream" sparkle:edSignature="kiAYq6i5iN4AHekubUI+EDqWAQTmt2436q9e3a17Pk4R3cCMJyTlVHp9gtmKUx0tZ1g0l7bYUrJJ9E5dwepeBw=="/>
         </item>
     </channel>
 </rss>
